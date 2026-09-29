@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario · Laboratorio AWS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▣</span>
+      <div>
+        <h1>Inventario de Productos</h1>
+        <p>Frontend en ECS/Fargate · API privada · Amazon RDS</p>
+      </div>
+    </div>
+    <div id="api-status" class="status status--checking" title="Estado de la API">
+      <span class="dot"></span><span class="label">Verificando API…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Formulario de registro (INSERT) -->
+    <section class="card">
+      <h2>Registrar producto</h2>
+      <p class="hint">Envía un <code>POST /api/productos</code> que el backend inserta en RDS.</p>
+
+      <form id="form-producto" novalidate>
+        <label>
+          Nombre
+          <input type="text" name="nombre" maxlength="100" placeholder="Ej. Laptop Lenovo" required />
+        </label>
+
+        <label>
+          Categoría
+          <select name="categoria" required>
+            <option value="">Selecciona…</option>
+            <option>Electrónica</option>
+            <option>Oficina</option>
+            <option>Hogar</option>
+            <option>Alimentos</option>
+            <option>Otros</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <label>
+            Precio (USD)
+            <input type="number" name="precio" min="0" step="0.01" placeholder="0.00" required />
+          </label>
+          <label>
+            Stock
+            <input type="number" name="stock" min="0" step="1" placeholder="0" required />
+          </label>
+        </div>
+
+        <p id="form-error" class="error" hidden></p>
+
+        <button type="submit" id="btn-guardar" class="btn btn--primary">Guardar producto</button>
+      </form>
+    </section>
+
+    <!-- Listado (SELECT) -->
+    <section class="card card--wide">
+      <div class="card-head">
+        <div>
+          <h2>Productos registrados</h2>
+          <p class="hint">Consulta con <code>GET /api/productos</code> (SELECT sobre RDS).</p>
+        </div>
+        <div class="actions">
+          <input type="search" id="buscar" placeholder="Buscar…" />
+          <button id="btn-refrescar" class="btn">↻ Actualizar</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th class="num">Precio</th>
+              <th class="num">Stock</th>
+              <th>Registrado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body">
+            <tr><td colspan="6" class="empty">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="contador" class="hint"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Internet → Frontend (subred pública) → Backend/API (subred privada) → Amazon RDS (subred de datos)
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

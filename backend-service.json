@@ -1,0 +1,20 @@
+{
+  "cluster": "lab-aws-cluster",
+  "serviceName": "lab-backend-service",
+  "taskDefinition": "arn:aws:ecs:us-east-1:167552806717:task-definition/lab-backend-task:1",
+  "desiredCount": 1,
+  "launchType": "FARGATE",
+  "platformVersion": "LATEST",
+  "networkConfiguration": {
+    "awsvpcConfiguration": {
+      "subnets": ["subnet-02985a17c120baa9c"],
+      "securityGroups": ["sg-0e73352ee1ac83b4b"],
+      "assignPublicIp": "DISABLED"
+    }
+  },
+  "serviceRegistries": [
+    {
+      "registryArn": "arn:aws:servicediscovery:us-east-1:167552806717:service/srv-w3yehx5jpmganwyl"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "cluster": "lab-aws-cluster",
+  "serviceName": "lab-frontend-service",
+  "taskDefinition": "arn:aws:ecs:us-east-1:167552806717:task-definition/lab-frontend-task:1",
+  "desiredCount": 1,
+  "launchType": "FARGATE",
+  "platformVersion": "LATEST",
+  "networkConfiguration": {
+    "awsvpcConfiguration": {
+      "subnets": ["subnet-0068e7e8faaa77ebc"],
+      "securityGroups": ["sg-03efc5d6955c8ecda"],
+      "assignPublicIp": "ENABLED"
+    }
+  }
+}

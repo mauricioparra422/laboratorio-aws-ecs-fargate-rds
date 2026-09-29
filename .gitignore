@@ -1,0 +1,24 @@
+# Credenciales y secretos
+.env
+.env.*
+*.pem
+*.key
+*accessKeys*.csv
+credentials
+
+# AWS local
+.aws/
+
+# Archivo con IDs de recursos
+aws-lab-resources.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/

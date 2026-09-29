@@ -1,0 +1,16 @@
+{
+  "Name": "backend",
+  "DnsConfig": {
+    "NamespaceId": "ns-itchzse5fsltypas",
+    "RoutingPolicy": "MULTIVALUE",
+    "DnsRecords": [
+      {
+        "Type": "A",
+        "TTL": 10
+      }
+    ]
+  },
+  "HealthCheckCustomConfig": {
+    "FailureThreshold": 1
+  }
+}
